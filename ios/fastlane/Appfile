@@ -1,0 +1,9 @@
+app_identifier("charmscore")
+apple_id("") # Your Apple ID email
+itc_team_id("") # App Store Connect Team ID
+team_id("") # Developer Portal Team ID
+
+# You can uncomment the lines below by removing the # character to require this data
+# The `app_identifier` is used to determine which app you're working on
+# The `apple_id` is required by `altool` to upload the builds
+# The `itc_team_id` and `team_id` are required to submit builds to App Store Connect

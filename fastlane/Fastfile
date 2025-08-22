@@ -1,0 +1,54 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+
+default_platform(:ios)
+
+# iOS Platform
+platform :ios do
+  desc "Generate iOS screenshots for App Store"
+  lane :screenshots do
+    Dir.chdir("../ios") do
+      capture_screenshots(
+        workspace: "CharmScore.xcworkspace", 
+        scheme: "CharmScore",
+        output_directory: "./screenshots"
+      )
+    end
+  end
+
+  desc "Run tests"
+  lane :test do
+    Dir.chdir("../ios") do
+      run_tests(
+        workspace: "CharmScore.xcworkspace",
+        scheme: "CharmScore"
+      )
+    end
+  end
+end
+
+# Android Platform  
+platform :android do
+  desc "Generate Android screenshots for Google Play"
+  lane :screenshots do
+    Dir.chdir("../android") do
+      capture_android_screenshots(
+        output_directory: "./screenshots"
+      )
+    end
+  end
+
+  desc "Run Android tests"
+  lane :test do
+    Dir.chdir("../android") do
+      gradle(task: "test")
+    end
+  end
+
+  desc "Run Android lint"
+  lane :lint do
+    Dir.chdir("../android") do
+      gradle(task: "lint")
+    end
+  end
+end
